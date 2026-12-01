@@ -10,7 +10,7 @@ The server checks below describe the previous 0.1.4 deployment; service rollout 
 
 Verified November 16, 2026, for version 0.1.4:
 
-- The app runs at https://wf-checkout.whoptools.com on the existing Corsego Hetzner server, behind Kamal Proxy. Cloudflare DNS resolves to the existing server; HTTPS health checks pass.
+- The app runs at https://wf-checkout.whoptools.com on the shared WhopTools Hetzner server (`apps`), behind Kamal Proxy. Cloudflare DNS resolves to the existing server; HTTPS health checks pass.
 - The previous webflow.whoptools.com and webflow-whop.superails.com browser URLs redirect to the final hostname. Old checkout runtime URLs remain available in place.
 - The container uses encrypted SQLite credentials, persistent runtime storage, a 512 MB memory limit, half a CPU, and no published port. Existing Corsego continues to return HTTP 200.
 - The final homepage and OAuth callback are saved in Webflow. Version 0.1.4 is uploaded for internal workspace testing.
