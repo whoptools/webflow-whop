@@ -38,7 +38,7 @@ commits are skipped. Keep previous releases and images for rollback. For an
 operator deployment of the current, CI-verified main commit:
 
 ```sh
-ssh root@188.245.75.73 "/usr/local/sbin/webflow-whop-deploy 'deploy <40-character SHA>'"
+ssh root@5.222.54.11 "/usr/local/sbin/webflow-whop-deploy 'deploy <40-character SHA>'"
 ```
 
 A release with irreversible schema changes needs its own database recovery plan.
