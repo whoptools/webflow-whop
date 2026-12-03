@@ -10,7 +10,8 @@
     "test": "tsx --test test/*.test.ts",
     "lint": "eslint src server test scripts",
     "start": "tsx server/index.ts",
-    "review": "node scripts/review.mjs"
+    "review": "node scripts/review.mjs",
+    "preview:catalog": "tsx scripts/preview-catalog.mjs"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",

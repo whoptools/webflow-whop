@@ -111,3 +111,24 @@ uploads, final video link, standing review-access confirmation and the final
 agreement remain pending. File pickers in the current browser integration did
 not open for preflight or the embedded submission form. No submission has been
 sent; the final production bundle/review package must match the released source.
+
+## Product picker candidate — December 3, 2026
+
+The candidate adds **Browse products** beside **Paste a link**. Public product
+search and public sale plans use Whop’s Current API, with separate Sandbox and
+Production hosts. Prices, billing intervals, trials and setup fees are shown
+before selection. No additional OAuth permissions or merchant keys are needed.
+Private/unlisted plans remain available by pasting a checkout link or plan ID.
+
+The new [four-image set](assets/marketplace/catalog-picker/README.md) uses focused
+UI captures and larger benefit statements. The app captures use an explicitly
+labelled example catalog. Historical captures, the approved logo originals and
+the frozen November 27 bundle/review package remain unchanged.
+
+After UI approval and merge, build a matching production bundle/review ZIP and
+rerun App Review Preflight. The existing preflight artifacts and reviewer video
+do not cover this new picker. This PR does not upload an extension or submit the
+Marketplace form.
+
+Proposed listing features: Product and plan picker; Checkout-link entry;
+Native checkout buttons; Embedded Whop payments; Sandbox testing.
