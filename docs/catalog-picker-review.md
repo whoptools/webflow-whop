@@ -1,7 +1,16 @@
 # Product and plan picker review
 
-Local candidate, December 3, 2026. No service deployment, extension upload or
-Marketplace submission is included in this change.
+Release checked December 3, 2026. [PR #26](https://github.com/whoptools/webflow-whop/pull/26)
+is merged as `d0a1e4beb82c8b433eaec41bb53ad308218b0dbe` and its
+[CI/deployment](https://github.com/whoptools/webflow-whop/actions/runs/47098858325)
+passed. The matching production bundle was uploaded for internal workspace testing.
+
+The installed build passes public product search and plan selection, environment
+reset, pasted-link entry, native button and embed insertion, loading/updating
+existing elements, and preservation of existing styles. Temporary test elements
+were removed. Fresh Webflow OAuth approval/cancellation, site connection and the
+published sandbox checkout were checked. Marketplace preflight and submission
+remain pending.
 
 ## Behavior
 
@@ -51,6 +60,7 @@ retain their verified Designer identity and Webflow OAuth checks.
 
 ![Light and dark previews](assets/marketplace/catalog-picker/captures/system-themes.jpg)
 
-Before the next Marketplace submission, approve the UI, rebuild and upload the
-matching extension/review ZIPs, verify insertion/update in the real Designer,
-refresh the walkthrough for the picker, then rerun App Review Preflight.
+Before submission, run App Review Preflight against the frozen December 3
+production bundle and matching review ZIP. Use the refreshed picker walkthrough
+with neural narration and its matching captions. The receipt and final
+acknowledgements remain separate from deployment and internal testing.

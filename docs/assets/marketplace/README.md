@@ -1,4 +1,21 @@
-# Marketplace media — November 19, 2026
+# Marketplace media
+
+## Current set — December 3, 2026
+
+Use the four [product picker images](catalog-picker/README.md) with the installed
+December 3 build. They show explicitly labelled example catalog data and preserve
+checkout-link entry beside public product/plan search.
+
+`site/review/walkthrough.mp4` is the matching 3:50 reviewer walkthrough, using
+actual captures of the uploaded Designer build, current OAuth approval and
+cancellation, and the published sandbox checkout. `walkthrough-script.json`
+contains its narration; `site/review/walkthrough.vtt` contains English captions.
+
+Narration uses [Kokoro-82M v1.0](https://huggingface.co/hexgrad/Kokoro-82M), voice
+`af_heart`, through `kokoro-onnx` 0.6.1. The final audio targets -16 LUFS and a
+-1.5 dB true-peak limit. Model weights use Apache 2.0; the runtime uses MIT.
+
+## Historical set — November 19, 2026
 
 The four 1280×846 JPGs use fresh captures of the installed Designer extension and published Whop Commerce Demo, framed with the approved logo and Inter typography. Each is below 2 MB.
 
