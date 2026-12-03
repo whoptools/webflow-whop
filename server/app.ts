@@ -6,6 +6,7 @@ import { timingSafeEqual } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import type { Store } from './store';
+import { createCatalogRouter } from './catalog';
 
 export type AppConfig = { publicUrl: string; clientId: string; clientSecret: string; allowedOrigins: string[]; production: boolean; root: string; trustProxy?: string | number; runtimeDir?: string; legacyHosts?: string[] };
 type Script = { id: string; version: string; location: 'header' | 'footer'; attributes?: Record<string, unknown> };
@@ -49,7 +50,7 @@ export function createApp(config: AppConfig, store: Store, fetcher: typeof fetch
   app.use(helmet({ contentSecurityPolicy: { directives: {
     defaultSrc: ["'self'"], scriptSrc: ["'self'", 'https://cdn.whop.com'],
     styleSrc: ["'self'", "'unsafe-inline'"], connectSrc: ["'self'", 'https://*.whop.com'],
-    frameSrc: ['https://*.whop.com'], frameAncestors: ['https://*.webflow.com', 'https://*.webflow-ext.com'],
+    frameSrc: [...(!config.production ? ["'self'"] : []), 'https://*.whop.com'], frameAncestors: [...(!config.production ? ["'self'"] : []), 'https://*.webflow.com', 'https://*.webflow-ext.com'],
     imgSrc: ["'self'", 'data:', 'https:'], upgradeInsecureRequests: config.production ? [] : null,
   } }, frameguard: false, crossOriginResourcePolicy: { policy: 'cross-origin' } }));
   // Public storefront scripts must support SRI requests from any merchant domain.
@@ -78,6 +79,7 @@ export function createApp(config: AppConfig, store: Store, fetcher: typeof fetch
   app.use('/auth', rateLimit({ windowMs: 60_000, limit: 20, standardHeaders: 'draft-8', legacyHeaders: false }));
   app.use(express.json({ limit: '20kb' }));
   app.get('/health', (_req, res) => res.json({ ok: true }));
+  app.use('/api/catalog', createCatalogRouter(fetcher));
   app.get('/auth/start', (_req, res) => {
     if (!config.clientId || !config.clientSecret) { res.status(503).send('Webflow app registration is not configured yet.'); return; }
     const state = store.newState();

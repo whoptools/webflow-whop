@@ -5,6 +5,8 @@ import 'frosted-ui/styles.css';
 import { useUiTheme } from './use-ui-theme';
 import { DEFAULT_CONFIG, REFERRAL_URL, checkoutUrl, validateConfig, type CheckoutConfig } from './config';
 import { insertCheckout, selectedConfig, updateCheckout } from './designer';
+import { CatalogPicker } from './catalog-picker';
+import type { CatalogSelection } from './catalog';
 declare const __API_ORIGIN__: string;
 
 function Choice<T extends string>({ id, value, onChange, options }: {
@@ -22,12 +24,21 @@ function App() {
   const ui = useUiTheme();
   useEffect(() => { if (inDesigner) void webflow.setExtensionSize({ width: 480, height: 740 }).catch(() => {}); }, [inDesigner]);
   const [config, setConfig] = useState<CheckoutConfig>(DEFAULT_CONFIG);
+  const [source, setSource] = useState<'catalog' | 'link'>('catalog');
+  const [selection, setSelection] = useState<CatalogSelection | null>(null);
+  const changeEnvironment = (environment: CheckoutConfig['environment']) => {
+    setConfig(old => ({ ...old, environment, plan: '' })); setSelection(null); setMessage(''); setError(false);
+  };
+  const changeSource = (value: unknown) => {
+    if (value !== 'catalog' && value !== 'link') return;
+    setSource(value); setSelection(null); setConfig(old => ({ ...old, plan: '' })); setMessage(''); setError(false);
+  };
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState('');
   const [error, setError] = useState(false);
   const [connected, setConnected] = useState(false);
   const [installed, setInstalled] = useState(false);
-  const set = <K extends keyof CheckoutConfig>(key: K, value: CheckoutConfig[K]) => setConfig(old => ({ ...old, [key]: value }));
+  const set = <K extends keyof CheckoutConfig>(key: K, value: CheckoutConfig[K]) => { setConfig(old => ({ ...old, [key]: value })); setMessage(''); setError(false); };
   const run = async (action: () => Promise<string>) => {
     setBusy(true); setMessage(''); setError(false);
     try { setMessage(await action()); } catch (reason) { setError(true); setMessage(reason instanceof Error ? reason.message : 'Something went wrong. Please try again.'); }
@@ -65,20 +76,35 @@ function App() {
       <Button size="2" variant="solid" color="orange" className="signup-button" nativeButton={false} render={<a href={REFERRAL_URL} target="_blank" rel="sponsored noreferrer" />}>Create a Whop account</Button>
       {!inDesigner && <Callout.Root color="info" className="preview-notice"><Callout.Description>Preview mode · Open in Webflow to add checkout to your site.</Callout.Description></Callout.Root>}
 
+      <section className="app-section" aria-labelledby="product-heading">
+        <div className="section-heading"><span className="step" aria-hidden="true">1</span><Heading render={<h2 />} id="product-heading" size="3">Choose a product</Heading></div>
+        <div className="field environment-field"><Text render={<label htmlFor="environment" />} size="2" weight="medium">Environment</Text>
+          <Choice id="environment" value={config.environment} onChange={changeEnvironment} options={[{ value: 'sandbox', label: 'Sandbox · test payments' }, { value: 'production', label: 'Production · real payments' }]} />
+        </div>
+        <SegmentedControl.Root value={source} onValueChange={changeSource}>
+          <SegmentedControl.List aria-label="Product source" className="checkout-type source-tabs">
+            <SegmentedControl.Trigger value="catalog">Browse products</SegmentedControl.Trigger>
+            <SegmentedControl.Trigger value="link">Paste a link</SegmentedControl.Trigger>
+          </SegmentedControl.List>
+          <SegmentedControl.Content value="catalog">
+            <CatalogPicker key={config.environment} environment={config.environment} selected={selection} onClear={() => { setSelection(null); set('plan', ''); }} onSelect={next => { setSelection(next); set('plan', next.plan.id); }} />
+          </SegmentedControl.Content>
+          <SegmentedControl.Content value="link">
+            <div className="field"><Text render={<label htmlFor="plan" />} size="2" weight="medium">Plan ID or checkout link</Text>
+              <TextField.Input id="plan" value={config.plan} onChange={event => { setSelection(null); set('plan', event.target.value); }} placeholder="plan_… or https://whop.com/checkout/…" autoComplete="off" spellCheck={false} aria-describedby="plan-help" />
+              <Text render={<p />} id="plan-help" className="help" size="2" color="gray">Copy a checkout link from your <a href={config.environment === 'sandbox' ? 'https://sandbox.whop.com/dashboard' : 'https://whop.com/dashboard'} target="_blank" rel="noreferrer">Whop dashboard ↗</a>. No account connection needed.</Text>
+            </div>
+          </SegmentedControl.Content>
+        </SegmentedControl.Root>
+      </section>
+
       <section className="app-section" aria-labelledby="choose-heading">
-        <div className="section-heading"><span className="step" aria-hidden="true">1</span><Heading render={<h2 />} id="choose-heading" size="3">Choose your checkout</Heading></div>
+        <div className="section-heading"><span className="step" aria-hidden="true">2</span><Heading render={<h2 />} id="choose-heading" size="3">Choose your checkout</Heading></div>
         <SegmentedControl.Root value={config.mode} onValueChange={(value: unknown) => { if (value === 'button' || value === 'embed') set('mode', value); }}>
           <SegmentedControl.List aria-label="Checkout type" className="checkout-type">
             <SegmentedControl.Trigger value="button">Checkout button</SegmentedControl.Trigger>
             <SegmentedControl.Trigger value="embed">Embedded checkout</SegmentedControl.Trigger>
           </SegmentedControl.List>
-          <div className="field"><Text render={<label htmlFor="environment" />} size="2" weight="medium">Environment</Text>
-            <Choice id="environment" value={config.environment} onChange={value => set('environment', value)} options={[{ value: 'sandbox', label: 'Sandbox · test payments' }, { value: 'production', label: 'Production · real payments' }]} />
-          </div>
-          <div className="field"><Text render={<label htmlFor="plan" />} size="2" weight="medium">Plan ID or checkout link</Text>
-            <TextField.Input id="plan" value={config.plan} onChange={event => set('plan', event.target.value)} placeholder="plan_… or https://whop.com/checkout/…" autoComplete="off" spellCheck={false} aria-describedby="plan-help" />
-            <Text render={<p />} id="plan-help" className="help" size="2" color="gray">Copy it from Checkout links in your <a href={config.environment === 'sandbox' ? 'https://sandbox.whop.com/dashboard' : 'https://whop.com/dashboard'} target="_blank" rel="noreferrer">Whop dashboard ↗</a>.</Text>
-          </div>
           <SegmentedControl.Content value="button">
             <div className="field"><Text render={<label htmlFor="label" />} size="2" weight="medium">Button label</Text><TextField.Input id="label" maxLength={100} value={config.label} onChange={event => set('label', event.target.value)} /></div>
           </SegmentedControl.Content>
@@ -96,15 +122,16 @@ function App() {
       </section>
 
       <section className="app-section" aria-labelledby="place-heading">
-        <div className="section-heading"><span className="step" aria-hidden="true">2</span><Heading render={<h2 />} id="place-heading" size="3">Place it on your page</Heading>
-          <Button variant="ghost" color="gray" size="1" className="load-selected" disabled={busy || !inDesigner} onClick={() => void run(async () => { const selected = await selectedConfig(); if (!selected) throw new Error('Select an existing Whop checkout first.'); setConfig(selected); return 'Loaded the selected checkout.'; })}>Load selected</Button>
+        <div className="section-heading"><span className="step" aria-hidden="true">3</span><Heading render={<h2 />} id="place-heading" size="3">Place it on your page</Heading>
+          <Button variant="ghost" color="gray" size="1" className="load-selected" disabled={busy || !inDesigner} onClick={() => void run(async () => { const selected = await selectedConfig(); if (!selected) throw new Error('Select an existing Whop checkout first.'); setSelection(null); setSource('link'); setConfig(selected); return 'Loaded the selected checkout.'; })}>Load selected</Button>
         </div>
+        {selection && <div className="checkout-product-summary" aria-label="Selected product and plan"><div><strong>{selection.product.title}</strong><Text render={<p />} size="2" color="gray">{selection.plan.title} · {selection.plan.price}</Text></div><Badge color="gray" variant="soft">{config.environment === 'sandbox' ? 'Sandbox' : 'Production'}</Badge></div>}
         <div className="checkout-preview">
           <Text size="1" color="gray">{config.environment === 'sandbox' ? 'Sandbox preview' : 'Production preview'}</Text>
-          {config.mode === 'button' ? <span className="sample-button">{config.label || 'Buy now'} <span aria-hidden="true">↗</span></span> : <div className={`embed-preview ${config.theme === 'system' ? ui.appearance : config.theme}`}><strong>Your Whop checkout</strong><p>Price and payment methods come from your plan.</p><span className="preview-line" /><span className="preview-line short" /></div>}
+          {config.mode === 'button' ? <span className="sample-button">{config.label || 'Buy now'} <span aria-hidden="true">↗</span></span> : <div className={`embed-preview ${config.theme === 'system' ? ui.appearance : config.theme}`}><strong>{selection?.product.title ?? 'Your Whop checkout'}</strong><p>{selection ? `${selection.plan.title} · ${selection.plan.price}` : 'Price and payment methods come from your plan.'}</p><span className="preview-line" /><span className="preview-line short" /></div>}
         </div>
         <Text render={<p />} className="help" size="2" color="gray">Select a section or container in Webflow. Style the added element with the Designer controls.</Text>
-        <Button size="3" variant="solid" color="orange" className="full-width" loading={busy} disabled={busy || !inDesigner || (config.mode === 'embed' && !installed)} onClick={() => void run(async () => { await insertCheckout(config); return 'Checkout added. Publish your site to try it live.'; })}>Add {config.mode === 'button' ? 'checkout button' : 'embedded checkout'}</Button>
+        <Button size="3" variant="solid" color="orange" className="full-width" loading={busy} disabled={busy || !inDesigner || !config.plan.trim() || (config.mode === 'embed' && !installed)} onClick={() => void run(async () => { await insertCheckout(config); return 'Checkout added. Publish your site to try it live.'; })}>Add {config.mode === 'button' ? 'checkout button' : 'embedded checkout'}</Button>
         <div className="button-row"><Button disabled={busy || !inDesigner} onClick={() => void run(async () => { await updateCheckout(config); return 'Selected checkout updated.'; })}>Update selected</Button><Button disabled={busy} onClick={preview}>Open checkout ↗</Button></div>
       </section>
 

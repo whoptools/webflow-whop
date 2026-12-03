@@ -18,6 +18,8 @@ Hosted at [webflow-checkout.whoptools.com](https://wf-checkout.whoptools.com) an
 
 ## Features
 
+- Search public Whop products by product or business name, then pick a payment plan with its price, interval and trial details.
+- Paste an existing checkout link or plan ID, including private and unlisted plans.
 - Hosted checkout buttons using native, styleable Webflow elements.
 - Embedded Whop Checkout Elements, with sandbox/production separation and light/dark appearance.
 - Load and update existing checkout elements.
@@ -28,6 +30,8 @@ Hosted at [webflow-checkout.whoptools.com](https://wf-checkout.whoptools.com) an
 This integration uses Whop checkout independently of Webflow Ecommerce. It does not sync CMS products, create Webflow orders, or gate Webflow pages. See [setup instructions](site/guide.html) and [implementation research](docs/research.md).
 
 <a href="https://whop.com/start/?code=CAKARK" rel="sponsored"><img src=".github/create-whop-account.svg" alt="Create a Whop account" height="40"></a>
+
+![Search products and choose a plan](docs/assets/marketplace/catalog-picker/01-products.jpg)
 
 ## Develop
 
@@ -65,6 +69,30 @@ App and service-page themes follow the device automatically, including changes w
 The approved checkout-card logo is used in the panel, service pages and favicon. Both original versions are saved in [the brand assets](docs/assets/brand/README.md).
 
 Version 0.1.5 passed live Webflow checks and is uploaded for internal workspace testing. See [validation results](docs/frosted-ui-review.md). Matching production bundle/review ZIPs are prepared; refresh Marketplace listing screenshots and the reviewer walkthrough before submission.
+
+## Product catalog
+
+The picker reads Whop’s public products and purchasable payment plans. It does
+not require a Whop account connection or merchant API key. Private and unlisted
+plans remain available through **Paste a link**. Sandbox and Production use
+separate catalog hosts; changing the environment clears the selected plan.
+
+Catalog requests go through read-only service routes with bounded queries,
+fixed upstream hosts and timeouts. Whop searches and prices are not stored.
+The picker lists public sale plans; price and availability are finalized by
+Whop at checkout. Existing Webflow OAuth scopes are unchanged.
+
+For a local example catalog (no external requests):
+
+```sh
+PUBLIC_URL=http://127.0.0.1:4325 npm run build
+PORT=4325 npm run preview:catalog
+```
+
+Open `http://127.0.0.1:4325/extension/`. `/theme-preview` renders the app under
+light and dark inherited browser color schemes. The example server binds to
+localhost and is separate from the production server. The [Marketplace image
+sources](docs/assets/marketplace/catalog-picker/README.md) document the captures.
 
 ## Validate and bundle
 
