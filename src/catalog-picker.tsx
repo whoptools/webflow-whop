@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Button, Callout, Heading, RadioGroup, Text, TextField } from 'frosted-ui';
 import type { CatalogPage, CatalogPlan, CatalogProduct, CatalogSelection } from './catalog';
 import type { CheckoutConfig } from './config';

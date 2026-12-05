@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import { Badge, Button, Callout, Heading, Select, SegmentedControl, Text, TextField, Theme } from 'frosted-ui';
 import 'frosted-ui/styles.css';
