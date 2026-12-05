@@ -1,34 +1,37 @@
 # Marketplace submission
 
-App: **Whop Checkout** · Creator: **Yaroslav Shmarov** · Brand: **WhopTools**
+App: **Whop Checkout** · Creator: **WhopTools** · Maintainer: **Yaroslav Shmarov**
 
 - Category: Ecommerce
 - Pricing: Free (all app features; separate Webflow and Whop charges may apply)
 - Visibility: Public submission in preparation
-> November 18, 2026: the service moved to `https://webflow-checkout.whoptools.com`; the URLs below are the submitted 0.1.5 values and still work through redirects. The submission form previously rejected hostnames containing “Webflow”, so validate the new hostname there before changing the listing.
+Canonical origin: `https://wf-checkout.whoptools.com`. The form accepts this
+hostname; the rejected `webflow-checkout` hostname remains an alias.
 
 - Homepage: https://wf-checkout.whoptools.com
 - Installation: https://wf-checkout.whoptools.com/auth/start
 - Documentation: https://wf-checkout.whoptools.com/guide.html
 - Privacy: https://wf-checkout.whoptools.com/privacy.html
-- Terms: https://wf-checkout.whoptools.com/terms.html (local draft, publication pending)
+- Terms: https://wf-checkout.whoptools.com/terms.html
 - Published test site: https://whop-commerce-demo.webflow.io
 - Reviewer video: https://wf-checkout.whoptools.com/review/
 - Support: yshmarov@gmail.com
 
 ## Listing copy
 
-Short description: Add Whop checkout buttons and embedded payments directly in the Designer.
+Short description: Pick Whop products and plans, then add checkout buttons or embedded payments in the Designer.
 
 Add Whop checkout to your Webflow site without writing code.
 
-Paste a Whop plan ID or checkout link, choose a button or an embedded checkout, and place it on your page. Style buttons in the Designer and choose a light or dark embedded checkout. Test in Whop's sandbox before switching to production.
+Search public Whop products by product or business name, choose a payment plan, and add a checkout button or embedded payment form. You can also paste a Whop checkout link or plan ID, including private and unlisted plans.
+
+Style native checkout buttons in the Designer. Set embedded checkout to light, dark or device appearance, and test with Whop Sandbox before switching to Production. Load and update existing checkout elements while preserving their styles.
 
 Embedded checkout uses Whop's payment components. The app installs a checkout script through Webflow's Custom Code API. Publish your site to apply installation or removal.
 
 All app features are free. Separate Webflow and Whop charges may apply. Whop processes payments and manages its product access; this integration does not create Webflow Ecommerce orders or protect Webflow pages.
 
-Features: Native checkout buttons; Embedded payments; Sandbox testing; Editable checkout elements; One-click script setup.
+Features: Public product and plan picker; Paste checkout links or plan IDs; Native Designer checkout buttons; Embedded Whop payment forms; Sandbox testing and checkout updates.
 
 ## Permissions
 
@@ -48,17 +51,25 @@ The existing sandbox plan belongs to the original test organization. Use **WhopT
 - `docs/assets/Whop Checkout icon.png`: approved checkout-card logo with the Whop mark, 900×900 opaque PNG below the form's 50 KB limit. Pristine artwork remains in `docs/assets/icon.png` and `docs/assets/brand/`.
 - `public/icon.png`: matching 256×256 app icon for Webflow settings.
 - Original artwork with and without the Whop mark: `docs/assets/brand/`.
-- `docs/assets/marketplace/01-checkout-buttons.jpg`: Configure a native checkout button in the Designer.
-- `docs/assets/marketplace/02-embedded-checkout.jpg`: Configure an embedded checkout and appearance.
-- `docs/assets/marketplace/03-script-setup.jpg`: Enable the checkout runtime for a connected site.
-- `docs/assets/marketplace/04-published-checkout.jpg`: Whop payment fields on the published Webflow demo.
-- `site/review/walkthrough.mp4`: 3:10 English narration over actual test captures.
+- `docs/assets/marketplace/catalog-picker/01-products.jpg`: Search public products.
+- `docs/assets/marketplace/catalog-picker/02-plans.jpg`: Choose a payment plan with its price and billing details.
+- `docs/assets/marketplace/catalog-picker/03-paste-link.jpg`: Paste a checkout link or plan ID.
+- `docs/assets/marketplace/catalog-picker/04-checkout-types.jpg`: Choose a native button or embedded checkout.
+- `site/review/walkthrough.mp4`: 3:50 walkthrough of the uploaded December 3 build, with Kokoro Heart neural narration and current OAuth approval/cancellation captures.
 - `site/review/walkthrough.vtt`: English captions.
 - `bundle.zip` and `review.zip`: matching private production artifacts; not tracked in Git.
 
 ## Pending
 
-Refresh the listing screenshots and narrated walkthrough for Frosted UI 0.1.5. Preflight receipt and file uploads, final terms publication, agreement acknowledgement, and submission remain pending. The form rejects hostnames containing the Webflow name; `wf-checkout.whoptools.com` resolves that issue. The form's pricing check misread merchant subscriptions as app pricing, so the listing now describes the checkout features and explicitly states that all app features are free.
+The December 3 Designer build and hosted service are deployed. The signed-in
+submission draft has the current copy, scopes, URLs, icon, four screenshots and
+matching private review ZIP. Preflight's embedded file picker still requires
+manual selection. Its receipt, replacement neural reviewer-video upload, standing
+review-access acknowledgement, final Marketplace agreement and submission remain
+pending. The separately hosted `/review/` copy updates when this media PR ships.
+
+The form previously misread merchant subscriptions as app pricing; the listing
+states that all app features are free.
 
 ## Version 0.1.5 artifact checksums
 
