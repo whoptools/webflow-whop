@@ -1,6 +1,6 @@
 # Product picker Marketplace screenshots
 
-Candidate set for the public product and plan picker. All four JPEGs are
+Submitted December 5, 2026 for the public product and plan picker. All four JPEGs are
 1280×846 and below the Marketplace form’s 2 MB per-image limit.
 
 | File | Feature |
@@ -10,7 +10,7 @@ Candidate set for the public product and plan picker. All four JPEGs are
 | `03-paste-link.jpg` | Keep checkout-link and plan-ID entry for private/unlisted plans. |
 | `04-checkout-types.jpg` | Choose a native button or embedded checkout. |
 
-These are actual browser captures of this branch’s interface, composed with
+These are actual browser captures of the app interface, composed with
 Frosted tokens, self-hosted Inter and the approved checkout-card logo. Catalog
 examples come from the separate localhost-only preview server and are labelled
 “Example catalog · Sandbox” in each final image. The originals are in `captures/`;

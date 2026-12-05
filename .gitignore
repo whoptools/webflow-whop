@@ -15,3 +15,6 @@ review.zip
 site/assets/
 docs/screenshots/app-permissions.jpg
 docs/screenshots/webflow-security.jpg
+
+# Local Python media tooling
+__pycache__/

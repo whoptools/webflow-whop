@@ -114,7 +114,7 @@ Use a durable HTTPS Node host with a persistent disk. SQLite is intended for one
 
 The Dockerfile accepts `PUBLIC_URL` as a build argument. Pass the same URL at runtime, plus the Webflow credentials, encryption key, exact extension origins, and the persistent data directory. Configure the actual reverse proxy's trusted address range when deploying; local development trusts loopback only. The public service must not expose its database or `.env` file.
 
-Set Webflow's OAuth callback to the permanent host, rebuild the extension, and upload it from an account with two-factor authentication. Use the [Marketplace draft](docs/marketplace.md) to prepare review. The code includes no automatic site publication; publish deliberate site changes in Webflow.
+Set Webflow's OAuth callback to the permanent host, rebuild the extension, and upload it from an account with two-factor authentication. Use the [Marketplace listing and release SOP](docs/marketplace.md) to prepare review. The code includes no automatic site publication; publish deliberate site changes in Webflow.
 
 ## Checkout lifecycle
 
@@ -136,6 +136,6 @@ Open-source Whop integrations. More at [whoptools.com](https://whoptools.com).
 
 | Project | Live demo | Source |
 | --- | --- | --- |
-| Whop Checkout for Webflow | [webflow-checkout.whoptools.com](https://wf-checkout.whoptools.com/) | [webflow-whop](https://github.com/whoptools/webflow-whop) |
+| Whop Checkout for Webflow | [wf-checkout.whoptools.com](https://wf-checkout.whoptools.com/) | [webflow-whop](https://github.com/whoptools/webflow-whop) |
 | OmniAuth Whop | [omniauth-ruby.whoptools.com](https://omniauth-ruby.whoptools.com/) | [omniauth-whop](https://github.com/whoptools/omniauth-whop) |
 | Pay Whop | [pay-rails.whoptools.com](https://pay-rails.whoptools.com/) | [pay-whop](https://github.com/whoptools/pay-whop) |

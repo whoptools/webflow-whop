@@ -4,7 +4,7 @@ App: **Whop Checkout** · Creator: **WhopTools** · Maintainer: **Yaroslav Shmar
 
 - Category: Ecommerce
 - Pricing: Free (all app features; separate Webflow and Whop charges may apply)
-- Visibility: Public submission in preparation
+- Visibility: Public listing submitted December 5, 2026; awaiting Webflow review
 Canonical origin: `https://wf-checkout.whoptools.com`. The form accepts this
 hostname; the rejected `webflow-checkout` hostname remains an alias.
 
@@ -59,87 +59,15 @@ The existing sandbox plan belongs to the original test organization. Use **WhopT
 - `site/review/walkthrough.vtt`: English captions.
 - `bundle.zip` and `review.zip`: matching private production artifacts; not tracked in Git.
 
-## Pending
+## Current release
 
-The December 3 Designer build and hosted service are deployed. The signed-in
-submission draft has the current copy, scopes, URLs, icon, four screenshots and
-matching private review ZIP. Preflight's embedded file picker still requires
-manual selection. Its receipt, replacement neural reviewer-video upload, standing
-review-access acknowledgement, final Marketplace agreement and submission remain
-pending. The separately hosted `/review/` copy updates when this media PR ships.
+The initial Marketplace submission was received on December 5, 2026. The
+submitted app source is `36b83deb503d7cc39df41c026576c8e848ef6200`. The
+matching service deployment and internal Designer upload passed verification.
+Public installation awaits Webflow review. Receipt IDs, artifact checksums and
+review correspondence are maintained in the private WhopTools handbook.
 
-The form previously misread merchant subscriptions as app pricing; the listing
-states that all app features are free.
-
-## Version 0.1.5 artifact checksums
-
-- `bundle.zip` SHA-256: `7ce80efaf6aa4515b177c7d8e080acaa31a0b19ac8c8c659e1bf337385d3f1b5`
-- `review.zip` SHA-256: `fb6335f528c00ccdd5d8cb16d0b32c2d128c52fedeaaf64a97dcf342e7f1e324`
-
-## Approved logo refresh — November 19, 2026
-
-The Whop-mark checkout-card icon is saved in the Webflow app settings. The
-Designer panel, service pages, favicon, README and current Marketplace icon
-assets use the same approved artwork in the logo-refresh branch. Both original
-variants are preserved in `docs/assets/brand/`. Historical review captures remain
-unchanged. Hosted pages and the installed extension receive the updated assets
-after the source PR is merged. The replacement Designer extension bundle is
-already published for internal workspace testing.
-
-Matching production artifacts, built with
-`PUBLIC_URL=https://webflow-checkout.whoptools.com`:
-
-- `bundle.zip` SHA-256: `5287a472b0435e7e208204d82b6be6fd3cafc2f3aa1c55ae8395ac151ee74968`
-- `review.zip` SHA-256: `ec574b94f9ad4e4116d78da0b31359a872c80554e2c2bcf28874af1f053ecd0e`
-
-The production bundle was uploaded for internal workspace testing on November
-19, 2026. Webflow's version history shows the logo refresh and source revision
-`dbbcde612402a8d1fc5a85b10693698c9e00e215`. The app icon is saved in app settings.
-The private review package is prepared; Marketplace submission remains separate.
-
-## Submission refresh — November 19, 2026
-
-The owner chose to return to **https://wf-checkout.whoptools.com** after the form
-rejected `webflow-checkout.whoptools.com` for containing the Webflow name. The
-provider homepage/callback and production canonical host are restored. The
-newer hostname remains an alias. The form's trademark warning clears for the
-restored homepage/install URLs.
-
-The branch adds uncached temporary legacy redirects with a fresh canonical URL
-to break permanent redirects cached during the earlier hostname move. The
-existing published runtime remains served in place. Deployment builds and
-health checks use `wf-checkout.whoptools.com`.
-
-The four listing screenshots are refreshed with the approved logo. The
-replacement narration is prepared; final OAuth captures and video rendering
-follow the permission change's deployment. The branch removes unused
-`sites:write`, prepares the existing Terms draft for publication, and advances
-registered runtime version to 0.1.5 for the hostname transition.
-
-The form is authenticated, client ownership is verified, and listing text,
-features, URLs and backend metadata are entered. Preflight receipt, file
-uploads, final video link, standing review-access confirmation and the final
-agreement remain pending. File pickers in the current browser integration did
-not open for preflight or the embedded submission form. No submission has been
-sent; the final production bundle/review package must match the released source.
-
-## Product picker candidate — December 3, 2026
-
-The candidate adds **Browse products** beside **Paste a link**. Public product
-search and public sale plans use Whop’s Current API, with separate Sandbox and
-Production hosts. Prices, billing intervals, trials and setup fees are shown
-before selection. No additional OAuth permissions or merchant keys are needed.
-Private/unlisted plans remain available by pasting a checkout link or plan ID.
-
-The new [four-image set](assets/marketplace/catalog-picker/README.md) uses focused
-UI captures and larger benefit statements. The app captures use an explicitly
-labelled example catalog. Historical captures, the approved logo originals and
-the frozen November 27 bundle/review package remain unchanged.
-
-After UI approval and merge, build a matching production bundle/review ZIP and
-rerun App Review Preflight. The existing preflight artifacts and reviewer video
-do not cover this new picker. This PR does not upload an extension or submit the
-Marketplace form.
-
-Proposed listing features: Product and plan picker; Checkout-link entry;
-Native checkout buttons; Embedded Whop payments; Sandbox testing.
+Use [the release SOP](releasing.md) for a new build, upload or review response.
+The [reviewer-video recipe](reviewer-video.md) preserves the approved narration
+and rendering process. Preserve the submitted artifact pair; documentation
+updates alone do not require replacing it or starting a new submission.
