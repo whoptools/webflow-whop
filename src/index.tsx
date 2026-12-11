@@ -70,7 +70,7 @@ function App() {
     <main className="app-shell">
       <header className="app-header">
         <img className="brand-mark" src="./icon.png" alt="" />
-        <div><Heading size="5" weight="semi-bold">Embedded Checkout <span className="app-publisher">by Shmarov</span></Heading><Text render={<p />} size="2" color="gray">Checkout buttons and embeds for Whop.</Text></div>
+        <div><Heading size="5" weight="semi-bold">Embedded Checkout <span className="app-publisher">by WhopTools</span></Heading><Text render={<p />} size="2" color="gray">Checkout buttons and embeds for Whop.</Text></div>
         <Badge color="gray" variant="soft">Webflow</Badge>
       </header>
       <Button size="2" variant="solid" color="orange" className="signup-button" nativeButton={false} render={<a href={REFERRAL_URL} target="_blank" rel="sponsored noreferrer" />}>Create a Whop account</Button>

@@ -108,7 +108,7 @@ export function createApp(config: AppConfig, store: Store, fetcher: typeof fetch
     if (!/^[a-f0-9]{24}$/.test(siteId) || !['status', 'install', 'disconnect'].includes(action)) { res.sendStatus(400); return; }
     const idToken = req.get('authorization')?.replace(/^Bearer /, '');
     const token = store.get(siteId);
-    if (!token || !idToken) { res.status(401).json({ error: 'Connect this site to Embedded Checkout by Shmarov first.' }); return; }
+    if (!token || !idToken) { res.status(401).json({ error: 'Connect this site to Embedded Checkout by WhopTools first.' }); return; }
     const verification = await fetcher('https://api.webflow.com/beta/token/resolve', { method: 'POST', redirect: 'error', signal: AbortSignal.timeout(15_000),
       headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' }, body: JSON.stringify({ idToken }) });
     if (!verification.ok) { res.status(401).json({ error: 'Your Webflow session could not be verified. Reconnect and try again.' }); return; }

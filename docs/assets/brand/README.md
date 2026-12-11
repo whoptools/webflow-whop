@@ -1,4 +1,4 @@
-# Embedded Checkout by Shmarov icon
+# Embedded Checkout by WhopTools icon
 
 Use the orange checkout-card variant without the Whop mark for the app, website, docs and Marketplace listing. The version bearing the Whop mark was used for the initial submission.
 

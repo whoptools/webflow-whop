@@ -1,6 +1,6 @@
 # Marketplace submission
 
-App: **Embedded Checkout by Shmarov** · Creator: **WhopTools** · Maintainer: **Yaroslav Shmarov**
+App: **Embedded Checkout by WhopTools** · Creator: **WhopTools** · Maintainer: **Yaroslav Shmarov**
 
 - Category: Ecommerce
 - Pricing: Free (all app features; separate Webflow and Whop charges may apply)
@@ -21,7 +21,7 @@ hostname; the rejected `webflow-checkout` hostname remains an alias.
 
 Short description: Add Whop checkout buttons and embedded payment forms directly in the Webflow Designer.
 
-Embedded Checkout by Shmarov adds checkout buttons and embedded payment forms to your Webflow site. It works with Whop products and plans.
+Embedded Checkout by WhopTools adds checkout buttons and embedded payment forms to your Webflow site. It works with Whop products and plans.
 
 Search public Whop products by product or business name, choose a payment plan, and add a checkout button or embedded payment form. You can also paste a Whop checkout link or plan ID, including private and unlisted plans.
 

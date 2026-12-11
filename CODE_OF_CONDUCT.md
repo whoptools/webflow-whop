@@ -1,6 +1,6 @@
 # Code of conduct
 
-Embedded Checkout by Shmarov is part of [WhopTools](https://whoptools.com). We follow the [Contributor Covenant, version 2.1](https://www.contributor-covenant.org/version/2/1/code_of_conduct/).
+Embedded Checkout by WhopTools is part of [WhopTools](https://whoptools.com). We follow the [Contributor Covenant, version 2.1](https://www.contributor-covenant.org/version/2/1/code_of_conduct/).
 
 In short: be respectful and constructive, assume good intent, welcome newcomers, and keep discussions focused on the work. Harassment, personal attacks, discriminatory language and publishing others' private information are not acceptable in issues, pull requests, discussions or any other project space.
 
