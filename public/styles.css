@@ -22,6 +22,7 @@ a:focus-visible, summary:focus-visible { outline: 2px solid var(--wt-focus); out
 .app-shell { max-inline-size: 32rem; margin-inline: auto; padding: 1.5rem 1.25rem; }
 .app-header { display: flex; align-items: center; gap: .75rem; padding-block-end: 1.25rem; }
 .app-header > div { min-inline-size: 0; flex: 1; }
+.app-publisher { white-space: nowrap; }
 .app-header p { margin: .25rem 0 0; }
 .brand-mark { inline-size: 2.5rem; block-size: 2.5rem; border-radius: .1875rem; flex-shrink: 0; }
 .signup-button { margin-block-end: 1rem; }

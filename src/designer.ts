@@ -21,11 +21,14 @@ export async function insertCheckout(input: CheckoutConfig): Promise<void> {
       await fallback.setAttribute('href', checkoutUrl(config));
       await fallback.setTextContent('Continue to secure checkout');
     }
-    const name = config.mode === 'button' ? 'Whop Checkout Button' : 'Whop Checkout Embed';
-    let style = await webflow.getStyleByName(name);
+    const isButton = config.mode === 'button';
+    const name = isButton ? 'Embedded Checkout Button' : 'Embedded Checkout Embed';
+    // Keep using a site's existing style if it was created before the rename.
+    const legacyName = isButton ? 'Whop Checkout Button' : 'Whop Checkout Embed';
+    let style = await webflow.getStyleByName(name) ?? await webflow.getStyleByName(legacyName);
     if (!style) {
       style = await webflow.createStyle(name);
-      await style.setProperties(config.mode === 'button' ? {
+      await style.setProperties(isButton ? {
         'display': 'inline-block', 'background-color': orange.orange9, 'color': '#ffffff',
         'padding-top': '14px', 'padding-bottom': '14px', 'padding-left': '24px', 'padding-right': '24px',
         'border-top-left-radius': '8px', 'border-top-right-radius': '8px',

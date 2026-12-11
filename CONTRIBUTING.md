@@ -1,6 +1,6 @@
 # Contributing
 
-Thanks for helping improve Whop Checkout for Webflow, part of [WhopTools](https://whoptools.com).
+Thanks for helping improve Embedded Checkout by Shmarov, part of [WhopTools](https://whoptools.com).
 
 ## Develop
 

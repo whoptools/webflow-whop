@@ -1,8 +1,8 @@
 [
   {
     "id": "01-intro",
-    "title": "Whop Checkout for Webflow",
-    "narration": "Whop Checkout brings Whop payments into the Webflow Designer. Find a product, pick a payment plan, and add a checkout button or an embedded payment form. Already have a checkout link? Just paste it in. Let's walk through the setup. All app features are free.",
+    "title": "Embedded Checkout by Shmarov",
+    "narration": "Embedded Checkout by Shmarov lets you add Whop payments from the Webflow Designer. Find a product, pick a payment plan, and add a checkout button or an embedded payment form. Already have a checkout link? Just paste it in. Let's walk through the setup. All app features are free.",
     "captures": [
       "home.jpg"
     ]
@@ -10,7 +10,7 @@
   {
     "id": "02-launch",
     "title": "Open the Designer app",
-    "narration": "Start in the Designer. Open Apps, select Whop Checkout, and click Launch App. Look for the orange checkout-card icon. Everything stays inside the Designer while you work on your page, and the app follows your device's light or dark appearance automatically.",
+    "narration": "Start in the Designer. Open Apps, select Embedded Checkout by Shmarov, and click Launch App. Look for the orange checkout-card icon. Everything stays inside the Designer while you work on your page, and the app follows your device's light or dark appearance automatically.",
     "captures": [
       "launch.jpg"
     ]

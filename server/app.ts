@@ -108,7 +108,7 @@ export function createApp(config: AppConfig, store: Store, fetcher: typeof fetch
     if (!/^[a-f0-9]{24}$/.test(siteId) || !['status', 'install', 'disconnect'].includes(action)) { res.sendStatus(400); return; }
     const idToken = req.get('authorization')?.replace(/^Bearer /, '');
     const token = store.get(siteId);
-    if (!token || !idToken) { res.status(401).json({ error: 'Connect this site to Whop Checkout first.' }); return; }
+    if (!token || !idToken) { res.status(401).json({ error: 'Connect this site to Embedded Checkout by Shmarov first.' }); return; }
     const verification = await fetcher('https://api.webflow.com/beta/token/resolve', { method: 'POST', redirect: 'error', signal: AbortSignal.timeout(15_000),
       headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' }, body: JSON.stringify({ idToken }) });
     if (!verification.ok) { res.status(401).json({ error: 'Your Webflow session could not be verified. Reconnect and try again.' }); return; }
@@ -133,7 +133,7 @@ export function createApp(config: AppConfig, store: Store, fetcher: typeof fetch
         const manifest = JSON.parse(readFileSync(path.join(config.root, 'dist/storefront/manifest.json'), 'utf8')) as { file: string; integrity: string };
         const known = (await client.scripts.list(siteId)).registeredScripts ?? [];
         const specs = [
-          { displayName: 'Whop Checkout Runtime', hostedLocation: `${config.publicUrl}/runtime/${manifest.file}`, integrityHash: manifest.integrity, version: VERSION, canCopy: true },
+          { displayName: 'Embedded Checkout Runtime', hostedLocation: `${config.publicUrl}/runtime/${manifest.file}`, integrityHash: manifest.integrity, version: VERSION, canCopy: true },
         ];
         for (const spec of specs) {
           const registered = known.find(script => script.displayName === spec.displayName && script.version === spec.version) ?? await client.scripts.registerHosted(siteId, spec);

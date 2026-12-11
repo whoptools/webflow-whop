@@ -70,7 +70,7 @@ function App() {
     <main className="app-shell">
       <header className="app-header">
         <img className="brand-mark" src="./icon.png" alt="" />
-        <div><Heading size="5" weight="semi-bold">Whop Checkout for Webflow</Heading><Text render={<p />} size="2" color="gray">Payments, right where you design.</Text></div>
+        <div><Heading size="5" weight="semi-bold">Embedded Checkout <span className="app-publisher">by Shmarov</span></Heading><Text render={<p />} size="2" color="gray">Checkout buttons and embeds for Whop.</Text></div>
         <Badge color="gray" variant="soft">Webflow</Badge>
       </header>
       <Button size="2" variant="solid" color="orange" className="signup-button" nativeButton={false} render={<a href={REFERRAL_URL} target="_blank" rel="sponsored noreferrer" />}>Create a Whop account</Button>
@@ -123,7 +123,7 @@ function App() {
 
       <section className="app-section" aria-labelledby="place-heading">
         <div className="section-heading"><span className="step" aria-hidden="true">3</span><Heading render={<h2 />} id="place-heading" size="3">Place it on your page</Heading>
-          <Button variant="ghost" color="gray" size="1" className="load-selected" disabled={busy || !inDesigner} onClick={() => void run(async () => { const selected = await selectedConfig(); if (!selected) throw new Error('Select an existing Whop checkout first.'); setSelection(null); setSource('link'); setConfig(selected); return 'Loaded the selected checkout.'; })}>Load selected</Button>
+          <Button variant="ghost" color="gray" size="1" className="load-selected" disabled={busy || !inDesigner} onClick={() => void run(async () => { const selected = await selectedConfig(); if (!selected) throw new Error('Select a checkout added by this app first.'); setSelection(null); setSource('link'); setConfig(selected); return 'Loaded the selected checkout.'; })}>Load selected</Button>
         </div>
         {selection && <div className="checkout-product-summary" aria-label="Selected product and plan"><div><strong>{selection.product.title}</strong><Text render={<p />} size="2" color="gray">{selection.plan.title} · {selection.plan.price}</Text></div><Badge color="gray" variant="soft">{config.environment === 'sandbox' ? 'Sandbox' : 'Production'}</Badge></div>}
         <div className="checkout-preview">

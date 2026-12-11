@@ -50,7 +50,7 @@ for scene in scenes:
     images = []
     for index, shot in enumerate(scene['captures']):
         image = FRAMES / f'{sid}-{index}.jpg'
-        subtitle = 'Whop Checkout for Webflow · wf-checkout.whoptools.com'
+        subtitle = 'Embedded Checkout by Shmarov · wf-checkout.whoptools.com'
         if sid == '06-button':
             subtitle += ' · Public catalog example'
         run([

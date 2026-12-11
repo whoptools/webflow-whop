@@ -1,10 +1,10 @@
 # Marketplace submission
 
-App: **Whop Checkout** · Creator: **WhopTools** · Maintainer: **Yaroslav Shmarov**
+App: **Embedded Checkout by Shmarov** · Creator: **WhopTools** · Maintainer: **Yaroslav Shmarov**
 
 - Category: Ecommerce
 - Pricing: Free (all app features; separate Webflow and Whop charges may apply)
-- Visibility: Public listing submitted December 5, 2026; awaiting Webflow review
+- Visibility: Marketplace update prepared locally after Webflow requested a branding revision
 Canonical origin: `https://wf-checkout.whoptools.com`. The form accepts this
 hostname; the rejected `webflow-checkout` hostname remains an alias.
 
@@ -19,9 +19,9 @@ hostname; the rejected `webflow-checkout` hostname remains an alias.
 
 ## Listing copy
 
-Short description: Pick Whop products and plans, then add checkout buttons or embedded payments in the Designer.
+Short description: Add Whop checkout buttons and embedded payment forms directly in the Webflow Designer.
 
-Add Whop checkout to your Webflow site without writing code.
+Embedded Checkout by Shmarov adds checkout buttons and embedded payment forms to your Webflow site. It works with Whop products and plans.
 
 Search public Whop products by product or business name, choose a payment plan, and add a checkout button or embedded payment form. You can also paste a Whop checkout link or plan ID, including private and unlisted plans.
 
@@ -29,7 +29,7 @@ Style native checkout buttons in the Designer. Set embedded checkout to light, d
 
 Embedded checkout uses Whop's payment components. The app installs a checkout script through Webflow's Custom Code API. Publish your site to apply installation or removal.
 
-All app features are free. Separate Webflow and Whop charges may apply. Whop processes payments and manages its product access; this integration does not create Webflow Ecommerce orders or protect Webflow pages.
+All app features are free. Separate Webflow and Whop charges may apply. Whop processes payments and manages access to purchased products. Use the setup guide on the app website to connect a site, test a checkout and publish it.
 
 Features: Public product and plan picker; Paste checkout links or plan IDs; Native Designer checkout buttons; Embedded Whop payment forms; Sandbox testing and checkout updates.
 
@@ -48,15 +48,14 @@ The existing sandbox plan belongs to the original test organization. Use **WhopT
 
 ## Submission assets
 
-- `docs/assets/Whop Checkout icon.png`: approved checkout-card logo with the Whop mark, 900×900 opaque PNG below the form's 50 KB limit. Pristine artwork remains in `docs/assets/icon.png` and `docs/assets/brand/`.
+- `docs/assets/Orange checkout card.png`: 900×900 opaque submission PNG below 50 KB. Use “Orange checkout card” for the icon alt text. The artwork contains no provider logo.
 - `public/icon.png`: matching 256×256 app icon for Webflow settings.
 - Original artwork with and without the Whop mark: `docs/assets/brand/`.
 - `docs/assets/marketplace/catalog-picker/01-products.jpg`: Search public products.
 - `docs/assets/marketplace/catalog-picker/02-plans.jpg`: Choose a payment plan with its price and billing details.
 - `docs/assets/marketplace/catalog-picker/03-paste-link.jpg`: Paste a checkout link or plan ID.
 - `docs/assets/marketplace/catalog-picker/04-checkout-types.jpg`: Choose a native button or embedded checkout.
-- `site/review/walkthrough.mp4`: 3:50 walkthrough of the uploaded December 3 build, with Kokoro Heart neural narration and current OAuth approval/cancellation captures.
-- `site/review/walkthrough.vtt`: English captions.
+- `site/review/walkthrough.mp4` and `.vtt`: archived media for the initial submission. Refresh the installed-app and authorization footage after updating the existing Webflow registration, then render the current walkthrough with English captions.
 - `bundle.zip` and `review.zip`: matching private production artifacts; not tracked in Git.
 
 ## Current release
@@ -64,8 +63,7 @@ The existing sandbox plan belongs to the original test organization. Use **WhopT
 The initial Marketplace submission was received on December 5, 2026. The
 submitted app source is `36b83deb503d7cc39df41c026576c8e848ef6200`. The
 matching service deployment and internal Designer upload passed verification.
-Public installation awaits Webflow review. Receipt IDs, artifact checksums and
-review correspondence are maintained in the private WhopTools handbook.
+Webflow requested a distinctive app name and consistent branding on December 9. Use the existing app registration and submit the revision as an app update. Receipt IDs, artifact checksums and review correspondence are maintained in the private WhopTools handbook.
 
 Use [the release SOP](releasing.md) for a new build, upload or review response.
 The [reviewer-video recipe](reviewer-video.md) preserves the approved narration

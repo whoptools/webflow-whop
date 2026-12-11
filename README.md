@@ -1,6 +1,6 @@
-# Whop Checkout for Webflow
+# Embedded Checkout by Shmarov
 
-<img src="docs/assets/icon.png" alt="Whop Checkout" width="96" height="96">
+<img src="docs/assets/icon.png" alt="Embedded Checkout by Shmarov" width="96" height="96">
 
 [![CI](https://github.com/whoptools/webflow-whop/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/whoptools/webflow-whop/actions/workflows/ci.yml)
 [![Webflow Marketplace: in review](https://img.shields.io/badge/Webflow_Marketplace-in_review-146ef5)](docs/marketplace.md)
@@ -14,7 +14,7 @@ Built by [Yaroslav Shmarov](https://github.com/yshmarov), author of [omniauth-wh
 
 Hosted at [webflow-checkout.whoptools.com](https://wf-checkout.whoptools.com) and available for internal Webflow workspace testing. Public installation is pending Webflow Marketplace review.
 
-![Whop Checkout with the approved checkout-card logo](docs/screenshots/checkout-logo-preview.jpg)
+![Embedded Checkout by Shmarov product picker with example catalog data](docs/assets/marketplace/catalog-picker/01-products.jpg)
 
 ## Features
 
@@ -52,7 +52,7 @@ npm run dev
 npm run dev:extension
 ```
 
-Authorize the app at `PUBLIC_URL/auth/start`. In the demo site's Designer, open Apps → Whop Checkout → Launch development App, using `http://localhost:1337`.
+Authorize the app at `PUBLIC_URL/auth/start`. In the demo site's Designer, open Apps → Embedded Checkout by Shmarov → Launch development App, using `http://localhost:1337`.
 
 If your browser blocks the HTTP iframe, use `PUBLIC_URL/designer-dev/`. This development-only route proxies the official local extension server over your HTTPS tunnel.
 
@@ -136,6 +136,6 @@ Open-source Whop integrations. More at [whoptools.com](https://whoptools.com).
 
 | Project | Live demo | Source |
 | --- | --- | --- |
-| Whop Checkout for Webflow | [wf-checkout.whoptools.com](https://wf-checkout.whoptools.com/) | [webflow-whop](https://github.com/whoptools/webflow-whop) |
+| Embedded Checkout by Shmarov | [wf-checkout.whoptools.com](https://wf-checkout.whoptools.com/) | [webflow-whop](https://github.com/whoptools/webflow-whop) |
 | OmniAuth Whop | [omniauth-ruby.whoptools.com](https://omniauth-ruby.whoptools.com/) | [omniauth-whop](https://github.com/whoptools/omniauth-whop) |
 | Pay Whop | [pay-rails.whoptools.com](https://pay-rails.whoptools.com/) | [pay-whop](https://github.com/whoptools/pay-whop) |

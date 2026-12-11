@@ -1,6 +1,6 @@
 # Product picker Marketplace screenshots
 
-Submitted December 5, 2026 for the public product and plan picker. All four JPEGs are
+Prepared locally for the branding revision of the public product and plan picker. All four JPEGs are
 1280×846 and below the Marketplace form’s 2 MB per-image limit.
 
 | File | Feature |
@@ -11,7 +11,7 @@ Submitted December 5, 2026 for the public product and plan picker. All four JPEG
 | `04-checkout-types.jpg` | Choose a native button or embedded checkout. |
 
 These are actual browser captures of the app interface, composed with
-Frosted tokens, self-hosted Inter and the approved checkout-card logo. Catalog
+Frosted tokens, self-hosted Inter and the orange checkout-card icon. Catalog
 examples come from the separate localhost-only preview server and are labelled
 “Example catalog · Sandbox” in each final image. The originals are in `captures/`;
 the generated layout HTML is in `previews/`. No UI has been painted over a screenshot.
@@ -33,6 +33,4 @@ coordinates in `scripts/marketplace-media.mjs` reference the 1264 px-wide source
 captures. `system-themes.jpg` and `narrow-plans.jpg` in `captures/` are local QA
 proof, not listing images.
 
-The previous Marketplace captures and frozen submission ZIPs are preserved.
-Only use this set with an approved build containing the product picker; rebuild
-its bundle/review package and rerun preflight before submission.
+The original Marketplace screenshots and frozen ZIPs document the initial submission. Use the revised screenshots with the matching build and its new Preflight receipt.
